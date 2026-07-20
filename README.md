@@ -1,87 +1,84 @@
-# airBnbApp-Spring-boot-Project
-AirBnbApp-Spring-boot-Project
+# 🏨 AirbnbApp - Spring Boot Project
 
-Developed a scalable hotel booking platform that enables users to search hotels, book rooms, manage guests, and make secure online payments via Stripe. Implemented JWT-based authentication, inventory management to prevent overbooking, dynamic pricing support, and role-based authorization using Spring Security.
+A scalable, robust hotel booking platform designed to handle real-time room searches, guest management, and secure online transactions. This application features a highly optimized inventory management system to eliminate overbooking and dynamically adjust room rates.
 
-Key Functionalities:
+---
 
-Authentication & Authorization
--User Registration
--User Login
--JWT Authentication
--Role-Based Authorization (Admin/User)
--Protected APIs using Spring Security
--Method-level security using @PreAuthorize
+## 🚀 Key Features
 
+### 🔐 Authentication & Authorization
+* **Secure Onboarding:** Full user registration and login endpoints.
+* **Token-Based Security:** Stateless JWT authentication for API protection.
+* **Role-Based Access Control (RBAC):** Distinct permissions for `Admin` and `User` roles.
+* **Method-Level Security:** Fine-grained access control using Spring Security's `@PreAuthorize`.
 
-Hotel Management
--Create Hotel
--Update Hotel
--View Hotel Details
--Activate/Deactivate Hotels
--Upload Hotel Photos
--Manage Amenities
+### 🏢 Hotel & Room Management
+* **Hotel Operations:** Complete CRUD capabilities to create, update, and view hotel profiles.
+* **Status Control:** Toggle visibility via activate/deactivate hotel triggers.
+* **Rich Content:** Support for hotel photo uploads and granular amenity profiling.
+* **Room Architecture:** Flexible configurations for room types, specific capacities, and room-level amenities.
 
-Room Management
--Create Rooms
--Update Rooms
--Room Capacity
--Room Type Management
+### 📊 Advanced Inventory Management
+* **Daily Tracking:** Precise, per-day room inventory monitoring.
+* **Concurrency Control:** Booked count tracking mechanisms to prevent accidental overbooking.
+* **Inventory Toggles:** Administrative ability to close room availability for specific dates.
+* **Dynamic Pricing:** Integrated support for pricing adjustments using a calculated `surgeFactor`.
 
+### 🧳 Guest Management
+* **Multi-Guest Support:** Ability to link multiple guests to a single reservation.
+* **Data Association:** Direct database relationships mapping guests to historical booking files.
 
-Inventory Management(This is one of the strongest features of your project)
--Per-day room inventory tracking
--Booked count management
--Total room availability
--Close inventory for specific dates
--Dynamic pricing support (surgeFactor)
--Prevent overbooking
--Room Amenities
+### 💳 Payment Integration
+* **Stripe Gateway:** Secure, production-ready credit card processing.
+* **Audit Trails:** Complete logging of transaction IDs and real-time payment status tracking.
+* **Hooked Workflow:** Automatic booking confirmation triggered only upon successful payment verification.
 
-Booking System
--Booking Initialization
--Guest Addition
--Booking Review
--Booking Confirmation
--Booking Status Management
+---
 
-Booking Flow:
-Create Booking
-↓
-Add Guests
-↓
-Payment
-↓
-Confirm Booking
+## 🔄 Booking Workflow
 
-Guest Management
--Add Multiple Guests
--Associate Guests with Bookings
--Maintain Guest History
+The application enforces a strict, transactional multi-step checkout funnel:
 
+```text
+  [ Create Booking ] 
+          │
+          ▼
+   [ Add Guests ] 
+          │
+          ▼
+ [ Stripe Payment ] 
+          │
+          ▼
+[ Confirm Booking ]
+```
 
-Payment Integration
--Stripe Payment Gateway Integration
--Payment Records
--Transaction IDs
--Payment Status Tracking
--Booking Confirmation After Payment
+---
 
-REST API Development
--CRUD APIs
--DTO-based request/response models
--Validation
--Exception handling
+## 🛠️ Technical Architecture & Design
 
-Database Design
--One-to-One
--One-to-Many
--Many-to-Many
--Join Tables
--Proper normalization
+### REST API Development
+* Built following strict **RESTful API** design principles.
+* Decoupled data layers using **DTO (Data Transfer Object)** request/response models.
+* Robust input data validation using Spring Validation annotations.
 
+### Database Architecture
+* Fully normalized relational schema optimizing data integrity.
+* Structured mappings utilizing JPA/Hibernate annotations:
+  * `@OneToOne` (e.g., User Profile mappings)
+  * `@OneToMany` / `@ManyToOne` (e.g., Hotels to Rooms, Bookings to Guests)
+  * `@ManyToMany` with configured explicit Join Tables (e.g., Rooms to Amenities)
 
-Exception Handling
--Global Exception Handler
--Custom Exceptions
--Standard API Error Responses
+### Resilient Error Handling
+* **Global Exception Handler:** Centralized `@ControllerAdvice` layer intercepting application errors.
+* **Custom Domain Exceptions:** Custom-typed exceptions for precise runtime error contexts (e.g., `InventoryUnavailableException`).
+* **Standardized Responses:** Uniform, predictable API error payloads across all endpoints.
+
+---
+
+## 💻 Tech Stack
+
+* **Backend Framework:** Spring Boot 3.x
+* **Security:** Spring Security, JWT (JSON Web Tokens)
+* **Database Layer:** Spring Data JPA, Hibernate
+* **Payment Processing:** Stripe Java SDK
+* **Build Tool:** Maven / Gradle
